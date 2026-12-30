@@ -1,0 +1,5 @@
+Name:Naturalize
+ManaCost:1 G
+Types:Instant
+A:SP$ Destroy | Cost$ 1 G | ValidTgts$ Artifact,Enchantment
+Oracle:Destroy target artifact or enchantment.

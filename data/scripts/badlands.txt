@@ -1,0 +1,5 @@
+Name:Badlands
+ManaCost:no cost
+Types:Land Swamp Mountain
+A:AB$ Mana | Cost$ T | Produced$ B R
+Oracle:({T}: Add {B} or {R}.)

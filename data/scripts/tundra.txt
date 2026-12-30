@@ -1,0 +1,5 @@
+Name:Tundra
+ManaCost:no cost
+Types:Land Plains Island
+A:AB$ Mana | Cost$ T | Produced$ W U
+Oracle:({T}: Add {W} or {U}.)

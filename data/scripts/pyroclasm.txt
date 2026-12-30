@@ -1,0 +1,5 @@
+Name:Pyroclasm
+ManaCost:1 R
+Types:Sorcery
+A:SP$ DamageAll | Cost$ 1 R | ValidCards$ Creature | NumDmg$ 2
+Oracle:Pyroclasm deals 2 damage to each creature.

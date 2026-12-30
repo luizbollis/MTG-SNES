@@ -1,0 +1,5 @@
+Name:Counterspell
+ManaCost:U U
+Types:Instant
+A:SP$ Counter | Cost$ U U | ValidTgts$ Spell
+Oracle:Counter target spell.

@@ -1,0 +1,5 @@
+Name:Taiga
+ManaCost:no cost
+Types:Land Mountain Forest
+A:AB$ Mana | Cost$ T | Produced$ R G
+Oracle:({T}: Add {R} or {G}.)

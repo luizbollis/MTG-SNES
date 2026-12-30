@@ -1,0 +1,5 @@
+Name:Boomerang
+ManaCost:U U
+Types:Instant
+A:SP$ Bounce | Cost$ U U | ValidTgts$ Permanent
+Oracle:Return target permanent to its owner's hand.

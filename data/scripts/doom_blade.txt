@@ -1,0 +1,5 @@
+Name:Doom Blade
+ManaCost:1 B
+Types:Instant
+A:SP$ Destroy | Cost$ 1 B | ValidTgts$ Creature.nonBlack
+Oracle:Destroy target nonblack creature.

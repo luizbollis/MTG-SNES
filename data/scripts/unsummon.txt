@@ -1,0 +1,5 @@
+Name:Unsummon
+ManaCost:U
+Types:Instant
+A:SP$ Bounce | Cost$ U | ValidTgts$ Creature
+Oracle:Return target creature to its owner's hand.

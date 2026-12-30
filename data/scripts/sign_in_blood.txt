@@ -1,0 +1,5 @@
+Name:Sign in Blood
+ManaCost:B B
+Types:Sorcery
+A:SP$ DrawLoseLife | Cost$ B B | ValidTgts$ Player | NumCards$ 2 | NumLife$ 2
+Oracle:Target player draws two cards and loses 2 life.

@@ -1,0 +1,5 @@
+Name:Opt
+ManaCost:U
+Types:Instant
+A:SP$ ScryDraw | Cost$ U | ScryNum$ 1 | NumCards$ 1
+Oracle:Scry 1. (Look at the top card of your library. You may put that card on the bottom.) Draw a card.

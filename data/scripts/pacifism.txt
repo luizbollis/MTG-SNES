@@ -1,0 +1,6 @@
+Name:Pacifism
+ManaCost:1 W
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddHiddenKeyword$ CantAttackBlock
+Oracle:Enchant creature Enchanted creature can't attack or block.

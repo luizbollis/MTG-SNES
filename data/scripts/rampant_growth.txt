@@ -1,0 +1,5 @@
+Name:Rampant Growth
+ManaCost:1 G
+Types:Sorcery
+A:SP$ RampLand | Cost$ 1 G | NumLands$ 1
+Oracle:Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.

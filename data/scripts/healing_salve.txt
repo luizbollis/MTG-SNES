@@ -1,0 +1,5 @@
+Name:Healing Salve
+ManaCost:W
+Types:Instant
+A:SP$ GainLife | Cost$ W | NumLife$ 3
+Oracle:Choose one - • Target player gains 3 life. • Prevent the next 3 damage that would be dealt to any target this turn.

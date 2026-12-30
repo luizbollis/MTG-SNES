@@ -1,0 +1,5 @@
+Name:Mountain
+ManaCost:no cost
+Types:Basic Land Mountain
+A:AB$ Mana | Cost$ T | Produced$ R
+Oracle:({T}: Add {R}.)

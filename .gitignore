@@ -1,0 +1,26 @@
+# Build artifacts (SNES 816-tcc / WLA-DX / GCC tests)
+*.obj
+*.ps
+*.asp
+*.sym
+*.symfull
+*.sfc
+*.srm
+*.exe
+linkfile
+
+# Generated intermediate C->ASM outputs (keep hand/tool-generated src/snes/*.asm and hdr.asm)
+src/ai/*.asm
+src/engine/*.asm
+src/ui/*.asm
+src/snes/main.asm
+src/snes/save_data.asm
+
+# Scryfall raw download cache (re-fetched via `make fetch`; converted SNES .pic/.pal are tracked in assets/cards/)
+data/cache/
+
+# Python / OS / Editor
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+Name:Hypnotic Specter
+ManaCost:1 B B
+Types:Creature Specter
+PT:2/2
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | Execute$ DiscardRandom
+Oracle:Flying Whenever this creature deals damage to an opponent, that player discards a card at random.

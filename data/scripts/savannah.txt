@@ -1,0 +1,5 @@
+Name:Savannah
+ManaCost:no cost
+Types:Land Forest Plains
+A:AB$ Mana | Cost$ T | Produced$ G W
+Oracle:({T}: Add {G} or {W}.)

@@ -1,0 +1,5 @@
+Name:Raise the Alarm
+ManaCost:1 W
+Types:Instant
+A:SP$ Token | Cost$ 1 W | TokenAmount$ 2 | TokenPow$ 1 | TokenTgh$ 1
+Oracle:Create two 1/1 white Soldier creature tokens.

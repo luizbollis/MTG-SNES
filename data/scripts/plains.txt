@@ -1,0 +1,5 @@
+Name:Plains
+ManaCost:no cost
+Types:Basic Land Plains
+A:AB$ Mana | Cost$ T | Produced$ W
+Oracle:({T}: Add {W}.)

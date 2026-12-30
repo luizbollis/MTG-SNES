@@ -1,0 +1,5 @@
+Name:Brainstorm
+ManaCost:U
+Types:Instant
+A:SP$ Draw | Cost$ U | NumCards$ 3
+Oracle:Draw three cards, then put two cards from your hand on top of your library in any order.

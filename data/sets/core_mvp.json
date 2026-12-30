@@ -1,0 +1,47 @@
+{
+  "set_name": "MTG_SNES Core MVP",
+  "version": "0.1.0",
+  "description": "Pool inicial de 35 cartas classicas WUBRG selecionadas para validar todas as mecanicas fundamentais do motor Forge-lite no SNES.",
+  "cards": [
+    { "name": "Plains", "preferred_set": "lea", "color": "C", "role": "basic_land" },
+    { "name": "Island", "preferred_set": "lea", "color": "C", "role": "basic_land" },
+    { "name": "Swamp", "preferred_set": "lea", "color": "C", "role": "basic_land" },
+    { "name": "Mountain", "preferred_set": "lea", "color": "C", "role": "basic_land" },
+    { "name": "Forest", "preferred_set": "lea", "color": "C", "role": "basic_land" },
+
+    { "name": "Savannah Lions", "preferred_set": "lea", "color": "W", "role": "vanilla_aggro" },
+    { "name": "Serra Angel", "preferred_set": "lea", "color": "W", "role": "flying_vigilance" },
+    { "name": "Swords to Plowshares", "preferred_set": "lea", "color": "W", "role": "exile_removal" },
+    { "name": "Pacifism", "preferred_set": "mir", "color": "W", "role": "aura_disable" },
+    { "name": "Healing Salve", "preferred_set": "lea", "color": "W", "role": "instant_life" },
+    { "name": "Wrath of God", "preferred_set": "lea", "color": "W", "role": "board_wipe" },
+
+    { "name": "Air Elemental", "preferred_set": "lea", "color": "U", "role": "flying_finisher" },
+    { "name": "Phantom Monster", "preferred_set": "lea", "color": "U", "role": "flying_mid" },
+    { "name": "Counterspell", "preferred_set": "lea", "color": "U", "role": "stack_counter" },
+    { "name": "Unsummon", "preferred_set": "lea", "color": "U", "role": "bounce" },
+    { "name": "Divination", "preferred_set": "m10", "color": "U", "role": "card_draw" },
+    { "name": "Opt", "preferred_set": "inv", "color": "U", "role": "cantrip" },
+
+    { "name": "Black Knight", "preferred_set": "lea", "color": "B", "role": "first_strike" },
+    { "name": "Sengir Vampire", "preferred_set": "lea", "color": "B", "role": "flying_trigger" },
+    { "name": "Typhoid Rats", "preferred_set": "isd", "color": "B", "role": "deathtouch" },
+    { "name": "Murder", "preferred_set": "m13", "color": "B", "role": "destroy_removal" },
+    { "name": "Sign in Blood", "preferred_set": "m10", "color": "B", "role": "draw_loselife" },
+    { "name": "Vampire Nighthawk", "preferred_set": "zen", "color": "B", "role": "keyword_soup" },
+
+    { "name": "Raging Goblin", "preferred_set": "exo", "color": "R", "role": "haste" },
+    { "name": "Shivan Dragon", "preferred_set": "lea", "color": "R", "role": "activated_pump" },
+    { "name": "Lightning Bolt", "preferred_set": "lea", "color": "R", "role": "direct_damage" },
+    { "name": "Shock", "preferred_set": "sth", "color": "R", "role": "instant_damage" },
+    { "name": "Lava Axe", "preferred_set": "ulg", "color": "R", "role": "player_burn" },
+    { "name": "Pyroclasm", "preferred_set": "ice", "color": "R", "role": "sweeper_dmg" },
+
+    { "name": "Llanowar Elves", "preferred_set": "lea", "color": "G", "role": "mana_dork" },
+    { "name": "Grizzly Bears", "preferred_set": "lea", "color": "G", "role": "vanilla_baseline" },
+    { "name": "Giant Spider", "preferred_set": "lea", "color": "G", "role": "reach" },
+    { "name": "Colossal Dreadmaw", "preferred_set": "xln", "color": "G", "role": "trample" },
+    { "name": "Giant Growth", "preferred_set": "lea", "color": "G", "role": "combat_trick" },
+    { "name": "Rampant Growth", "preferred_set": "mir", "color": "G", "role": "land_ramp" }
+  ]
+}

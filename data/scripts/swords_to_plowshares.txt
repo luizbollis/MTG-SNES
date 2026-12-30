@@ -1,0 +1,5 @@
+Name:Swords to Plowshares
+ManaCost:W
+Types:Instant
+A:SP$ Exile | Cost$ W | ValidTgts$ Creature | SubAbility$ GainLifePower
+Oracle:Exile target creature. Its controller gains life equal to its power.
