@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SET_FILE = ROOT / "data" / "sets" / "core_60.json"
+SET_FILE = ROOT / "data" / "sets" / "core_120.json"
 CACHE_JSON = ROOT / "data" / "cache" / "json"
 SCRIPTS_DIR = ROOT / "data" / "scripts"
 OUT_H = ROOT / "src" / "engine" / "cards_db.h"
@@ -26,14 +26,19 @@ OUT_C = ROOT / "src" / "engine" / "cards_db.c"
 # (quando nao especificado, deriva automaticamente de Basic Land / Keywords)
 # ===========================================================================
 FORGE_RULES: dict[str, list[str]] = {
-    # Dual lands
+    # 10 Classic Dual Lands
     "tundra":          ["A:AB$ Mana | Cost$ T | Produced$ W U"],
     "underground_sea": ["A:AB$ Mana | Cost$ T | Produced$ U B"],
     "badlands":        ["A:AB$ Mana | Cost$ T | Produced$ B R"],
     "taiga":           ["A:AB$ Mana | Cost$ T | Produced$ R G"],
     "savannah":        ["A:AB$ Mana | Cost$ T | Produced$ G W"],
+    "scrubland":       ["A:AB$ Mana | Cost$ T | Produced$ W B"],
+    "volcanic_island": ["A:AB$ Mana | Cost$ T | Produced$ U R"],
+    "bayou":           ["A:AB$ Mana | Cost$ T | Produced$ B G"],
+    "plateau":         ["A:AB$ Mana | Cost$ T | Produced$ R W"],
+    "tropical_island": ["A:AB$ Mana | Cost$ T | Produced$ G U"],
 
-    # White
+    # White (21)
     "white_knight":         ["K:First Strike", "K:Protection:Black"],
     "serra_angel":          ["K:Flying", "K:Vigilance"],
     "swords_to_plowshares": ["A:SP$ Exile | Cost$ W | ValidTgts$ Creature | SubAbility$ GainLifePower"],
@@ -43,20 +48,41 @@ FORGE_RULES: dict[str, list[str]] = {
     "raise_the_alarm":      ["A:SP$ Token | Cost$ 1 W | TokenAmount$ 2 | TokenPow$ 1 | TokenTgh$ 1"],
     "disenchant":           ["A:SP$ Destroy | Cost$ 1 W | ValidTgts$ Artifact,Enchantment"],
     "crusade":              ["S:Mode$ Continuous | Affected$ Creature.White | AddPower$ 1 | AddToughness$ 1"],
+    "suntail_hawk":         ["K:Flying"],
+    "youthful_knight":      ["K:First Strike"],
+    "silver_knight":        ["K:First Strike"],
+    "mesa_pegasus":         ["K:Flying"],
+    "fencing_ace":          ["K:Double Strike"],
+    "baneslayer_angel":     ["K:Flying", "K:First Strike", "K:Lifelink"],
+    "holy_strength":        ["K:Enchant:Creature", "S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 1 | AddToughness$ 2"],
+    "angelic_blessing":     ["A:SP$ Pump | Cost$ 2 W | ValidTgts$ Creature | NumAtt$ 3 | NumDef$ 3 | KW$ Flying"],
+    "day_of_judgment":      ["A:SP$ DestroyAll | Cost$ 2 W W | ValidCards$ Creature"],
+    "honor_of_the_pure":    ["S:Mode$ Continuous | Affected$ Creature.White+YouCtrl | AddPower$ 1 | AddToughness$ 1"],
 
-    # Blue
-    "phantom_monster": ["K:Flying"],
-    "air_elemental":   ["K:Flying"],
-    "mahamoti_djinn":  ["K:Flying"],
-    "counterspell":    ["A:SP$ Counter | Cost$ U U | ValidTgts$ Spell"],
-    "unsummon":        ["A:SP$ Bounce | Cost$ U | ValidTgts$ Creature"],
-    "boomerang":       ["A:SP$ Bounce | Cost$ U U | ValidTgts$ Permanent"],
-    "divination":      ["A:SP$ Draw | Cost$ 2 U | NumCards$ 2"],
-    "opt":             ["A:SP$ ScryDraw | Cost$ U | ScryNum$ 1 | NumCards$ 1"],
-    "brainstorm":      ["A:SP$ Draw | Cost$ U | NumCards$ 3"],
-    "control_magic":   ["K:Enchant:Creature", "S:Mode$ Continuous | Affected$ Creature.EnchantedBy | GainControl$ You"],
+    # Blue (21)
+    "phantom_monster":     ["K:Flying"],
+    "air_elemental":       ["K:Flying"],
+    "mahamoti_djinn":      ["K:Flying"],
+    "counterspell":        ["A:SP$ Counter | Cost$ U U | ValidTgts$ Spell"],
+    "unsummon":            ["A:SP$ Bounce | Cost$ U | ValidTgts$ Creature"],
+    "boomerang":           ["A:SP$ Bounce | Cost$ U U | ValidTgts$ Permanent"],
+    "divination":          ["A:SP$ Draw | Cost$ 2 U | NumCards$ 2"],
+    "opt":                 ["A:SP$ ScryDraw | Cost$ U | ScryNum$ 1 | NumCards$ 1"],
+    "brainstorm":          ["A:SP$ Draw | Cost$ U | NumCards$ 3"],
+    "control_magic":       ["K:Enchant:Creature", "S:Mode$ Continuous | Affected$ Creature.EnchantedBy | GainControl$ You"],
+    "flying_men":          ["K:Flying"],
+    "wind_drake":          ["K:Flying"],
+    "azure_drake":         ["K:Flying"],
+    "serra_sphinx":        ["K:Flying", "K:Vigilance"],
+    "sphinx_of_jwar_isle": ["K:Flying", "K:Hexproof"],
+    "wall_of_frost":       ["K:Defender"],
+    "cancel":              ["A:SP$ Counter | Cost$ 1 U U | ValidTgts$ Spell"],
+    "ponder":              ["A:SP$ ScryDraw | Cost$ U | ScryNum$ 1 | NumCards$ 1"],
+    "preordain":           ["A:SP$ ScryDraw | Cost$ U | ScryNum$ 2 | NumCards$ 1"],
+    "jaces_ingenuity":     ["A:SP$ Draw | Cost$ 3 U U | NumCards$ 3"],
+    "flight":              ["K:Enchant:Creature", "S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 0 | AddToughness$ 0 | KW$ Flying"],
 
-    # Black
+    # Black (21)
     "typhoid_rats":      ["K:Deathtouch"],
     "black_knight":      ["K:First Strike", "K:Protection:White"],
     "hypnotic_specter":  ["K:Flying", "T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | Execute$ DiscardRandom"],
@@ -67,27 +93,54 @@ FORGE_RULES: dict[str, list[str]] = {
     "doom_blade":        ["A:SP$ Destroy | Cost$ 1 B | ValidTgts$ Creature.nonBlack"],
     "murder":            ["A:SP$ Destroy | Cost$ 1 B B | ValidTgts$ Creature"],
     "sign_in_blood":     ["A:SP$ DrawLoseLife | Cost$ B B | ValidTgts$ Player | NumCards$ 2 | NumLife$ 2"],
+    "child_of_night":    ["K:Lifelink"],
+    "vampire_hexmage":   ["K:First Strike"],
+    "gifted_aetherborn": ["K:Deathtouch", "K:Lifelink"],
+    "giant_scorpion":    ["K:Deathtouch"],
+    "abyssal_specter":   ["K:Flying", "T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | Execute$ DiscardRandom"],
+    "unholy_strength":   ["K:Enchant:Creature", "S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 2 | AddToughness$ 1"],
+    "bad_moon":          ["S:Mode$ Continuous | Affected$ Creature.Black | AddPower$ 1 | AddToughness$ 1"],
+    "terror":            ["A:SP$ Destroy | Cost$ 1 B | ValidTgts$ Creature.nonBlack"],
+    "mind_rot":          ["A:SP$ Discard | Cost$ 2 B | ValidTgts$ Opponent | NumCards$ 2"],
+    "sorins_thirst":     ["A:SP$ Drain | Cost$ B B | ValidTgts$ Creature | NumDmg$ 2 | NumLife$ 2"],
+    "essence_drain":     ["A:SP$ Drain | Cost$ 4 B | ValidTgts$ Any | NumDmg$ 3 | NumLife$ 3"],
 
-    # Red
-    "raging_goblin":  ["K:Haste"],
-    "shivan_dragon":  ["K:Flying", "A:AB$ Pump | Cost$ R | NumAtt$ 1 | NumDef$ 0"],
-    "lightning_bolt": ["A:SP$ DealDamage | Cost$ R | ValidTgts$ Any | NumDmg$ 3"],
-    "shock":          ["A:SP$ DealDamage | Cost$ R | ValidTgts$ Any | NumDmg$ 2"],
-    "incinerate":     ["A:SP$ DealDamage | Cost$ 1 R | ValidTgts$ Any | NumDmg$ 3 | NoRegen$ True"],
-    "fireball":       ["A:SP$ DealDamage | Cost$ X R | ValidTgts$ Any | NumDmg$ X"],
-    "lava_axe":       ["A:SP$ DealDamage | Cost$ 4 R | ValidTgts$ Player | NumDmg$ 5"],
-    "pyroclasm":      ["A:SP$ DamageAll | Cost$ 1 R | ValidCards$ Creature | NumDmg$ 2"],
-    "shatter":        ["A:SP$ Destroy | Cost$ 1 R | ValidTgts$ Artifact"],
+    # Red (21)
+    "raging_goblin":       ["K:Haste"],
+    "shivan_dragon":       ["K:Flying", "A:AB$ Pump | Cost$ R | NumAtt$ 1 | NumDef$ 0"],
+    "lightning_bolt":      ["A:SP$ DealDamage | Cost$ R | ValidTgts$ Any | NumDmg$ 3"],
+    "shock":               ["A:SP$ DealDamage | Cost$ R | ValidTgts$ Any | NumDmg$ 2"],
+    "incinerate":          ["A:SP$ DealDamage | Cost$ 1 R | ValidTgts$ Any | NumDmg$ 3 | NoRegen$ True"],
+    "fireball":            ["A:SP$ DealDamage | Cost$ X R | ValidTgts$ Any | NumDmg$ X"],
+    "lava_axe":            ["A:SP$ DealDamage | Cost$ 4 R | ValidTgts$ Player | NumDmg$ 5"],
+    "pyroclasm":           ["A:SP$ DamageAll | Cost$ 1 R | ValidCards$ Creature | NumDmg$ 2"],
+    "shatter":             ["A:SP$ Destroy | Cost$ 1 R | ValidTgts$ Artifact"],
+    "goblin_chariot":      ["K:Haste"],
+    "lightning_elemental": ["K:Haste"],
+    "furnace_whelp":       ["K:Flying", "A:AB$ Pump | Cost$ R | NumAtt$ 1 | NumDef$ 0"],
+    "dragon_fodder":       ["A:SP$ Token | Cost$ 1 R | TokenAmount$ 2 | TokenPow$ 1 | TokenTgh$ 1"],
+    "searing_spear":       ["A:SP$ DealDamage | Cost$ 1 R | ValidTgts$ Any | NumDmg$ 3"],
+    "volcanic_hammer":     ["A:SP$ DealDamage | Cost$ 1 R | ValidTgts$ Any | NumDmg$ 3"],
+    "flame_slash":         ["A:SP$ DealDamage | Cost$ R | ValidTgts$ Creature | NumDmg$ 4"],
+    "blaze":               ["A:SP$ DealDamage | Cost$ X R | ValidTgts$ Any | NumDmg$ X"],
+    "giant_strength":      ["K:Enchant:Creature", "S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 2 | AddToughness$ 2"],
 
-    # Green
-    "llanowar_elves":    ["A:AB$ Mana | Cost$ T | Produced$ G"],
-    "elvish_mystic":     ["A:AB$ Mana | Cost$ T | Produced$ G"],
-    "giant_spider":      ["K:Reach"],
-    "colossal_dreadmaw": ["K:Trample"],
-    "giant_growth":      ["A:SP$ Pump | Cost$ G | ValidTgts$ Creature | NumAtt$ 3 | NumDef$ 3"],
-    "rampant_growth":    ["A:SP$ RampLand | Cost$ 1 G | NumLands$ 1"],
-    "naturalize":        ["A:SP$ Destroy | Cost$ 1 G | ValidTgts$ Artifact,Enchantment"],
-    "overrun":           ["A:SP$ PumpAll | Cost$ 2 G G G | ValidCards$ Creature.YouCtrl | NumAtt$ 3 | NumDef$ 3 | KW$ Trample"],
+    # Green (21)
+    "llanowar_elves":       ["A:AB$ Mana | Cost$ T | Produced$ G"],
+    "elvish_mystic":        ["A:AB$ Mana | Cost$ T | Produced$ G"],
+    "giant_spider":         ["K:Reach"],
+    "colossal_dreadmaw":    ["K:Trample"],
+    "giant_growth":         ["A:SP$ Pump | Cost$ G | ValidTgts$ Creature | NumAtt$ 3 | NumDef$ 3"],
+    "rampant_growth":       ["A:SP$ RampLand | Cost$ 1 G | NumLands$ 1"],
+    "naturalize":           ["A:SP$ Destroy | Cost$ 1 G | ValidTgts$ Artifact,Enchantment"],
+    "overrun":              ["A:SP$ PumpAll | Cost$ 2 G G G | ValidCards$ Creature.YouCtrl | NumAtt$ 3 | NumDef$ 3 | KW$ Trample"],
+    "fyndhorn_elves":       ["A:AB$ Mana | Cost$ T | Produced$ G"],
+    "garruks_companion":    ["K:Trample"],
+    "plated_slagwurm":      ["K:Hexproof"],
+    "titanic_growth":       ["A:SP$ Pump | Cost$ 1 G | ValidTgts$ Creature | NumAtt$ 4 | NumDef$ 4"],
+    "oakenform":            ["K:Enchant:Creature", "S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 3 | AddToughness$ 3"],
+    "explosive_vegetation": ["A:SP$ RampLand | Cost$ 3 G | NumLands$ 2"],
+    "gaeas_anthem":         ["S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddPower$ 1 | AddToughness$ 1"],
 }
 
 BASIC_LAND_MANA = {
@@ -131,7 +184,10 @@ OPCODES = {
     "OP_SCRY_DRAW":      0x11,  # arg: scry_n, draw_n
     "OP_AURA_PACIFY":    0x12,
     "OP_AURA_CONTROL":   0x13,
-    "OP_STATIC_PUMP_W":  0x14,  # arg: +att, +def
+    "OP_STATIC_PUMP_W":  0x14,  # alias legado / agora usa OP_STATIC_PUMP
+    "OP_STATIC_PUMP":    0x14,  # arg: color_mask (0x1F=all), only_you (0/1), +att, +def
+    "OP_AURA_PUMP":      0x15,  # arg: +att, +def, kw_lo
+    "OP_DRAIN":          0x16,  # arg: tgt_filter, dmg, gain_life
 }
 
 TGT_FILTERS = {
@@ -332,7 +388,12 @@ def compile_bytecode(parsed: dict) -> list[int]:
             bc.extend([OPCODES["OP_GAIN_LIFE"], int(kv.get("NumLife", "3"))])
         elif action == "Pump":
             tgt = TGT_FILTERS[kv.get("ValidTgts", "None")]
-            bc.extend([OPCODES["OP_PUMP"], tgt, int(kv.get("NumAtt", "1")), int(kv.get("NumDef", "0")), 0])
+            kw_name = kv.get("KW", "")
+            kw_lo = (1 << KEYWORDS_BIT[kw_name]) if kw_name in KEYWORDS_BIT else 0
+            bc.extend([OPCODES["OP_PUMP"], tgt, int(kv.get("NumAtt", "1")), int(kv.get("NumDef", "0")), kw_lo & 0xFF])
+        elif action == "Drain":
+            tgt = TGT_FILTERS[kv.get("ValidTgts", "Any")]
+            bc.extend([OPCODES["OP_DRAIN"], tgt, int(kv.get("NumDmg", "2")), int(kv.get("NumLife", "2"))])
         elif action == "PumpAll":
             flt = TGT_FILTERS[kv.get("ValidCards", "Creature.YouCtrl")]
             kw = (1 << KEYWORDS_BIT["Trample"]) if kv.get("KW") == "Trample" else 0
@@ -352,12 +413,23 @@ def compile_bytecode(parsed: dict) -> list[int]:
 
     for st in parsed["statics"]:
         _, kv = parse_kv(st)
+        aff = kv.get("Affected", "")
         if kv.get("AddHiddenKeyword") == "CantAttackBlock":
             bc.append(OPCODES["OP_AURA_PACIFY"])
         elif kv.get("GainControl") == "You":
             bc.append(OPCODES["OP_AURA_CONTROL"])
-        elif kv.get("Affected") == "Creature.White":
-            bc.extend([OPCODES["OP_STATIC_PUMP_W"], int(kv.get("AddPower", "1")), int(kv.get("AddToughness", "1"))])
+        elif aff == "Creature.EnchantedBy":
+            kw_name = kv.get("KW", "")
+            kw_lo = (1 << KEYWORDS_BIT[kw_name]) if kw_name in KEYWORDS_BIT else 0
+            bc.extend([OPCODES["OP_AURA_PUMP"], int(kv.get("AddPower", "0")), int(kv.get("AddToughness", "0")), kw_lo & 0xFF])
+        elif aff == "Creature.White":
+            bc.extend([OPCODES["OP_STATIC_PUMP"], 0x01, 0, int(kv.get("AddPower", "1")), int(kv.get("AddToughness", "1"))])
+        elif aff == "Creature.White+YouCtrl":
+            bc.extend([OPCODES["OP_STATIC_PUMP"], 0x01, 1, int(kv.get("AddPower", "1")), int(kv.get("AddToughness", "1"))])
+        elif aff == "Creature.Black":
+            bc.extend([OPCODES["OP_STATIC_PUMP"], 0x04, 0, int(kv.get("AddPower", "1")), int(kv.get("AddToughness", "1"))])
+        elif aff == "Creature.YouCtrl":
+            bc.extend([OPCODES["OP_STATIC_PUMP"], 0x1F, 1, int(kv.get("AddPower", "1")), int(kv.get("AddToughness", "1"))])
 
     bc.append(OPCODES["OP_END"])
     return bc

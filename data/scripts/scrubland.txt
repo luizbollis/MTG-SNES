@@ -1,0 +1,5 @@
+Name:Scrubland
+ManaCost:no cost
+Types:Land Plains Swamp
+A:AB$ Mana | Cost$ T | Produced$ W B
+Oracle:({T}: Add {W} or {B}.)

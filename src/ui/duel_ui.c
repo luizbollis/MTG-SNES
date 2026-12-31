@@ -239,6 +239,7 @@ static u8 uiGetSpellFilter(const CardDef *def)
     switch (op)
     {
         case OP_DEAL_DAMAGE:
+        case OP_DRAIN:
         case OP_DESTROY:
         case OP_EXILE:
         case OP_PUMP:

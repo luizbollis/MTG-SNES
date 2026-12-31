@@ -1,0 +1,5 @@
+Name:Tropical Island
+ManaCost:no cost
+Types:Land Forest Island
+A:AB$ Mana | Cost$ T | Produced$ G U
+Oracle:({T}: Add {G} or {U}.)

@@ -1,0 +1,6 @@
+Name:Vampire Hexmage
+ManaCost:B B
+Types:Creature Vampire Shaman
+PT:2/1
+K:First Strike
+Oracle:First strike Sacrifice this creature: Remove all counters from target permanent.

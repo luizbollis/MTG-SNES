@@ -1,0 +1,5 @@
+Name:Cancel
+ManaCost:1 U U
+Types:Instant
+A:SP$ Counter | Cost$ 1 U U | ValidTgts$ Spell
+Oracle:Counter target spell.

@@ -14,7 +14,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-SET_FILE = ROOT / "data" / "sets" / "core_60.json"
+SET_FILE = ROOT / "data" / "sets" / "core_120.json"
 CACHE_ART = ROOT / "data" / "cache" / "art"
 OUT_CARDS = ROOT / "assets" / "cards"
 OUT_ASM = ROOT / "src" / "snes" / "cards_art.asm"
@@ -246,6 +246,7 @@ def main():
         sheet.paste(prev, (gx, gy))
         card_ids.append(cid)
 
+    sheet.save(OUT_CARDS / "preview_120_cards.png")
     sheet.save(OUT_CARDS / "preview_60_cards.png")
     generate_cards_art_asm(card_ids)
     total_kb = (len(card_ids) * (PIC_SIZE + PAL_SIZE)) / 1024.0

@@ -142,19 +142,33 @@ static void drawDeckSelect(void)
     uiFlushLayers(1, 1, emblem, 0);
 }
 
+static const u16 gallery_sec_starts[6] = { 0, 15, 36, 57, 78, 99 };
+
+static u8 galleryFindSection(u16 idx)
+{
+    u8 s;
+    for (s = 5; s > 0; s--)
+        if (idx >= gallery_sec_starts[s])
+            return s;
+    return 0;
+}
+
 static void drawGallery(void)
 {
     char hdr[32];
     u16 num = (u16)(s_gallery_idx + 1);
-    u8 tens = (u8)snesDiv16x8(num, 10);
-    u8 ones = (u8)snesMod16x8(num, 10);
+    u8 hund = (u8)snesDiv16x8(num, 100);
+    u16 rem = snesMod16x8(num, 100);
+    u8 tens = (u8)snesDiv16x8(rem, 10);
+    u8 ones = (u8)snesMod16x8(rem, 10);
 
-    hdr[0]='M'; hdr[1]='T'; hdr[2]='G'; hdr[3]=' '; hdr[4]='C'; hdr[5]='O';
-    hdr[6]='R'; hdr[7]='E'; hdr[8]=' '; hdr[9]='6'; hdr[10]='0'; hdr[11]=' ';
-    hdr[12]='[';
-    hdr[13]=(char)('0' + tens);
-    hdr[14]=(char)('0' + ones);
-    hdr[15]='/'; hdr[16]='6'; hdr[17]='0'; hdr[18]=']'; hdr[19]='\0';
+    hdr[0]='C'; hdr[1]='O'; hdr[2]='R'; hdr[3]='E'; hdr[4]=' ';
+    hdr[5]='1'; hdr[6]='2'; hdr[7]='0'; hdr[8]=' ';
+    hdr[9]='[';
+    hdr[10]=(char)('0' + hund);
+    hdr[11]=(char)('0' + tens);
+    hdr[12]=(char)('0' + ones);
+    hdr[13]='/'; hdr[14]='1'; hdr[15]='2'; hdr[16]='0'; hdr[17]=']'; hdr[18]='\0';
 
     uiDrawFullCardScreen(s_gallery_idx, hdr, "L/R:10 </>:1 U/D:COL B:MNU");
 }
@@ -301,14 +315,14 @@ int main(void)
             }
             else if (pad_down & KEY_DOWN)
             {
-                u8 grp = (u8)snesMod16x8((u16)(snesDiv16x8(s_gallery_idx, 10) + 1), 6);
-                s_gallery_idx = snesMul8x8(grp, 10);
+                u8 sec = (u8)snesMod16x8((u16)(galleryFindSection(s_gallery_idx) + 1), 6);
+                s_gallery_idx = gallery_sec_starts[sec];
                 drawGallery();
             }
             else if (pad_down & KEY_UP)
             {
-                u8 grp = (u8)snesMod16x8((u16)(snesDiv16x8(s_gallery_idx, 10) + 5), 6);
-                s_gallery_idx = snesMul8x8(grp, 10);
+                u8 sec = (u8)snesMod16x8((u16)(galleryFindSection(s_gallery_idx) + 5), 6);
+                s_gallery_idx = gallery_sec_starts[sec];
                 drawGallery();
             }
         }

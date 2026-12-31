@@ -1,0 +1,6 @@
+Name:Holy Strength
+ManaCost:W
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 1 | AddToughness$ 2
+Oracle:Enchant creature Enchanted creature gets +1/+2.

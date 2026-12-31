@@ -8,8 +8,8 @@
 #include "cards_db.h"
 
 #define MAX_PLAYERS       2
-#define MAX_GAME_CARDS    144  /* 60 + 60 + ate 24 tokens */
-#define MAX_ZONE_CARDS    64
+#define MAX_GAME_CARDS    160  /* 60 + 60 + ate 40 tokens */
+#define MAX_ZONE_CARDS    72
 #define MAX_STACK         16
 #define MAX_ATTACKERS     16
 #define MAX_BLOCKERS      16

@@ -1,0 +1,5 @@
+Name:Plateau
+ManaCost:no cost
+Types:Land Mountain Plains
+A:AB$ Mana | Cost$ T | Produced$ R W
+Oracle:({T}: Add {R} or {W}.)

@@ -17,6 +17,11 @@ card_art_pic_addr:
     .dw art_pic_badlands
     .dw art_pic_taiga
     .dw art_pic_savannah
+    .dw art_pic_scrubland
+    .dw art_pic_volcanic_island
+    .dw art_pic_bayou
+    .dw art_pic_plateau
+    .dw art_pic_tropical_island
     .dw art_pic_savannah_lions
     .dw art_pic_white_knight
     .dw art_pic_serra_angel
@@ -27,6 +32,17 @@ card_art_pic_addr:
     .dw art_pic_raise_the_alarm
     .dw art_pic_disenchant
     .dw art_pic_crusade
+    .dw art_pic_suntail_hawk
+    .dw art_pic_elite_vanguard
+    .dw art_pic_youthful_knight
+    .dw art_pic_silver_knight
+    .dw art_pic_mesa_pegasus
+    .dw art_pic_fencing_ace
+    .dw art_pic_baneslayer_angel
+    .dw art_pic_holy_strength
+    .dw art_pic_angelic_blessing
+    .dw art_pic_day_of_judgment
+    .dw art_pic_honor_of_the_pure
     .dw art_pic_phantom_monster
     .dw art_pic_air_elemental
     .dw art_pic_mahamoti_djinn
@@ -37,6 +53,17 @@ card_art_pic_addr:
     .dw art_pic_opt
     .dw art_pic_brainstorm
     .dw art_pic_control_magic
+    .dw art_pic_flying_men
+    .dw art_pic_wind_drake
+    .dw art_pic_azure_drake
+    .dw art_pic_serra_sphinx
+    .dw art_pic_sphinx_of_jwar_isle
+    .dw art_pic_wall_of_frost
+    .dw art_pic_cancel
+    .dw art_pic_ponder
+    .dw art_pic_preordain
+    .dw art_pic_jaces_ingenuity
+    .dw art_pic_flight
     .dw art_pic_typhoid_rats
     .dw art_pic_black_knight
     .dw art_pic_hypnotic_specter
@@ -47,6 +74,17 @@ card_art_pic_addr:
     .dw art_pic_doom_blade
     .dw art_pic_murder
     .dw art_pic_sign_in_blood
+    .dw art_pic_child_of_night
+    .dw art_pic_vampire_hexmage
+    .dw art_pic_gifted_aetherborn
+    .dw art_pic_giant_scorpion
+    .dw art_pic_abyssal_specter
+    .dw art_pic_unholy_strength
+    .dw art_pic_bad_moon
+    .dw art_pic_terror
+    .dw art_pic_mind_rot
+    .dw art_pic_sorins_thirst
+    .dw art_pic_essence_drain
     .dw art_pic_raging_goblin
     .dw art_pic_goblin_piker
     .dw art_pic_shivan_dragon
@@ -57,6 +95,17 @@ card_art_pic_addr:
     .dw art_pic_lava_axe
     .dw art_pic_pyroclasm
     .dw art_pic_shatter
+    .dw art_pic_goblin_chariot
+    .dw art_pic_hill_giant
+    .dw art_pic_lightning_elemental
+    .dw art_pic_furnace_whelp
+    .dw art_pic_fire_elemental
+    .dw art_pic_dragon_fodder
+    .dw art_pic_searing_spear
+    .dw art_pic_volcanic_hammer
+    .dw art_pic_flame_slash
+    .dw art_pic_blaze
+    .dw art_pic_giant_strength
     .dw art_pic_llanowar_elves
     .dw art_pic_elvish_mystic
     .dw art_pic_grizzly_bears
@@ -67,6 +116,17 @@ card_art_pic_addr:
     .dw art_pic_rampant_growth
     .dw art_pic_naturalize
     .dw art_pic_overrun
+    .dw art_pic_fyndhorn_elves
+    .dw art_pic_elvish_warrior
+    .dw art_pic_garruks_companion
+    .dw art_pic_kalonian_tusker
+    .dw art_pic_centaur_courser
+    .dw art_pic_craw_wurm
+    .dw art_pic_plated_slagwurm
+    .dw art_pic_titanic_growth
+    .dw art_pic_oakenform
+    .dw art_pic_explosive_vegetation
+    .dw art_pic_gaeas_anthem
 
 card_art_pic_bank:
     .dw :art_pic_plains
@@ -79,6 +139,11 @@ card_art_pic_bank:
     .dw :art_pic_badlands
     .dw :art_pic_taiga
     .dw :art_pic_savannah
+    .dw :art_pic_scrubland
+    .dw :art_pic_volcanic_island
+    .dw :art_pic_bayou
+    .dw :art_pic_plateau
+    .dw :art_pic_tropical_island
     .dw :art_pic_savannah_lions
     .dw :art_pic_white_knight
     .dw :art_pic_serra_angel
@@ -89,6 +154,17 @@ card_art_pic_bank:
     .dw :art_pic_raise_the_alarm
     .dw :art_pic_disenchant
     .dw :art_pic_crusade
+    .dw :art_pic_suntail_hawk
+    .dw :art_pic_elite_vanguard
+    .dw :art_pic_youthful_knight
+    .dw :art_pic_silver_knight
+    .dw :art_pic_mesa_pegasus
+    .dw :art_pic_fencing_ace
+    .dw :art_pic_baneslayer_angel
+    .dw :art_pic_holy_strength
+    .dw :art_pic_angelic_blessing
+    .dw :art_pic_day_of_judgment
+    .dw :art_pic_honor_of_the_pure
     .dw :art_pic_phantom_monster
     .dw :art_pic_air_elemental
     .dw :art_pic_mahamoti_djinn
@@ -99,6 +175,17 @@ card_art_pic_bank:
     .dw :art_pic_opt
     .dw :art_pic_brainstorm
     .dw :art_pic_control_magic
+    .dw :art_pic_flying_men
+    .dw :art_pic_wind_drake
+    .dw :art_pic_azure_drake
+    .dw :art_pic_serra_sphinx
+    .dw :art_pic_sphinx_of_jwar_isle
+    .dw :art_pic_wall_of_frost
+    .dw :art_pic_cancel
+    .dw :art_pic_ponder
+    .dw :art_pic_preordain
+    .dw :art_pic_jaces_ingenuity
+    .dw :art_pic_flight
     .dw :art_pic_typhoid_rats
     .dw :art_pic_black_knight
     .dw :art_pic_hypnotic_specter
@@ -109,6 +196,17 @@ card_art_pic_bank:
     .dw :art_pic_doom_blade
     .dw :art_pic_murder
     .dw :art_pic_sign_in_blood
+    .dw :art_pic_child_of_night
+    .dw :art_pic_vampire_hexmage
+    .dw :art_pic_gifted_aetherborn
+    .dw :art_pic_giant_scorpion
+    .dw :art_pic_abyssal_specter
+    .dw :art_pic_unholy_strength
+    .dw :art_pic_bad_moon
+    .dw :art_pic_terror
+    .dw :art_pic_mind_rot
+    .dw :art_pic_sorins_thirst
+    .dw :art_pic_essence_drain
     .dw :art_pic_raging_goblin
     .dw :art_pic_goblin_piker
     .dw :art_pic_shivan_dragon
@@ -119,6 +217,17 @@ card_art_pic_bank:
     .dw :art_pic_lava_axe
     .dw :art_pic_pyroclasm
     .dw :art_pic_shatter
+    .dw :art_pic_goblin_chariot
+    .dw :art_pic_hill_giant
+    .dw :art_pic_lightning_elemental
+    .dw :art_pic_furnace_whelp
+    .dw :art_pic_fire_elemental
+    .dw :art_pic_dragon_fodder
+    .dw :art_pic_searing_spear
+    .dw :art_pic_volcanic_hammer
+    .dw :art_pic_flame_slash
+    .dw :art_pic_blaze
+    .dw :art_pic_giant_strength
     .dw :art_pic_llanowar_elves
     .dw :art_pic_elvish_mystic
     .dw :art_pic_grizzly_bears
@@ -129,6 +238,17 @@ card_art_pic_bank:
     .dw :art_pic_rampant_growth
     .dw :art_pic_naturalize
     .dw :art_pic_overrun
+    .dw :art_pic_fyndhorn_elves
+    .dw :art_pic_elvish_warrior
+    .dw :art_pic_garruks_companion
+    .dw :art_pic_kalonian_tusker
+    .dw :art_pic_centaur_courser
+    .dw :art_pic_craw_wurm
+    .dw :art_pic_plated_slagwurm
+    .dw :art_pic_titanic_growth
+    .dw :art_pic_oakenform
+    .dw :art_pic_explosive_vegetation
+    .dw :art_pic_gaeas_anthem
 
 card_art_pal_addr:
     .dw art_pal_plains
@@ -141,6 +261,11 @@ card_art_pal_addr:
     .dw art_pal_badlands
     .dw art_pal_taiga
     .dw art_pal_savannah
+    .dw art_pal_scrubland
+    .dw art_pal_volcanic_island
+    .dw art_pal_bayou
+    .dw art_pal_plateau
+    .dw art_pal_tropical_island
     .dw art_pal_savannah_lions
     .dw art_pal_white_knight
     .dw art_pal_serra_angel
@@ -151,6 +276,17 @@ card_art_pal_addr:
     .dw art_pal_raise_the_alarm
     .dw art_pal_disenchant
     .dw art_pal_crusade
+    .dw art_pal_suntail_hawk
+    .dw art_pal_elite_vanguard
+    .dw art_pal_youthful_knight
+    .dw art_pal_silver_knight
+    .dw art_pal_mesa_pegasus
+    .dw art_pal_fencing_ace
+    .dw art_pal_baneslayer_angel
+    .dw art_pal_holy_strength
+    .dw art_pal_angelic_blessing
+    .dw art_pal_day_of_judgment
+    .dw art_pal_honor_of_the_pure
     .dw art_pal_phantom_monster
     .dw art_pal_air_elemental
     .dw art_pal_mahamoti_djinn
@@ -161,6 +297,17 @@ card_art_pal_addr:
     .dw art_pal_opt
     .dw art_pal_brainstorm
     .dw art_pal_control_magic
+    .dw art_pal_flying_men
+    .dw art_pal_wind_drake
+    .dw art_pal_azure_drake
+    .dw art_pal_serra_sphinx
+    .dw art_pal_sphinx_of_jwar_isle
+    .dw art_pal_wall_of_frost
+    .dw art_pal_cancel
+    .dw art_pal_ponder
+    .dw art_pal_preordain
+    .dw art_pal_jaces_ingenuity
+    .dw art_pal_flight
     .dw art_pal_typhoid_rats
     .dw art_pal_black_knight
     .dw art_pal_hypnotic_specter
@@ -171,6 +318,17 @@ card_art_pal_addr:
     .dw art_pal_doom_blade
     .dw art_pal_murder
     .dw art_pal_sign_in_blood
+    .dw art_pal_child_of_night
+    .dw art_pal_vampire_hexmage
+    .dw art_pal_gifted_aetherborn
+    .dw art_pal_giant_scorpion
+    .dw art_pal_abyssal_specter
+    .dw art_pal_unholy_strength
+    .dw art_pal_bad_moon
+    .dw art_pal_terror
+    .dw art_pal_mind_rot
+    .dw art_pal_sorins_thirst
+    .dw art_pal_essence_drain
     .dw art_pal_raging_goblin
     .dw art_pal_goblin_piker
     .dw art_pal_shivan_dragon
@@ -181,6 +339,17 @@ card_art_pal_addr:
     .dw art_pal_lava_axe
     .dw art_pal_pyroclasm
     .dw art_pal_shatter
+    .dw art_pal_goblin_chariot
+    .dw art_pal_hill_giant
+    .dw art_pal_lightning_elemental
+    .dw art_pal_furnace_whelp
+    .dw art_pal_fire_elemental
+    .dw art_pal_dragon_fodder
+    .dw art_pal_searing_spear
+    .dw art_pal_volcanic_hammer
+    .dw art_pal_flame_slash
+    .dw art_pal_blaze
+    .dw art_pal_giant_strength
     .dw art_pal_llanowar_elves
     .dw art_pal_elvish_mystic
     .dw art_pal_grizzly_bears
@@ -191,6 +360,17 @@ card_art_pal_addr:
     .dw art_pal_rampant_growth
     .dw art_pal_naturalize
     .dw art_pal_overrun
+    .dw art_pal_fyndhorn_elves
+    .dw art_pal_elvish_warrior
+    .dw art_pal_garruks_companion
+    .dw art_pal_kalonian_tusker
+    .dw art_pal_centaur_courser
+    .dw art_pal_craw_wurm
+    .dw art_pal_plated_slagwurm
+    .dw art_pal_titanic_growth
+    .dw art_pal_oakenform
+    .dw art_pal_explosive_vegetation
+    .dw art_pal_gaeas_anthem
 
 card_art_pal_bank:
     .dw :art_pal_plains
@@ -203,6 +383,11 @@ card_art_pal_bank:
     .dw :art_pal_badlands
     .dw :art_pal_taiga
     .dw :art_pal_savannah
+    .dw :art_pal_scrubland
+    .dw :art_pal_volcanic_island
+    .dw :art_pal_bayou
+    .dw :art_pal_plateau
+    .dw :art_pal_tropical_island
     .dw :art_pal_savannah_lions
     .dw :art_pal_white_knight
     .dw :art_pal_serra_angel
@@ -213,6 +398,17 @@ card_art_pal_bank:
     .dw :art_pal_raise_the_alarm
     .dw :art_pal_disenchant
     .dw :art_pal_crusade
+    .dw :art_pal_suntail_hawk
+    .dw :art_pal_elite_vanguard
+    .dw :art_pal_youthful_knight
+    .dw :art_pal_silver_knight
+    .dw :art_pal_mesa_pegasus
+    .dw :art_pal_fencing_ace
+    .dw :art_pal_baneslayer_angel
+    .dw :art_pal_holy_strength
+    .dw :art_pal_angelic_blessing
+    .dw :art_pal_day_of_judgment
+    .dw :art_pal_honor_of_the_pure
     .dw :art_pal_phantom_monster
     .dw :art_pal_air_elemental
     .dw :art_pal_mahamoti_djinn
@@ -223,6 +419,17 @@ card_art_pal_bank:
     .dw :art_pal_opt
     .dw :art_pal_brainstorm
     .dw :art_pal_control_magic
+    .dw :art_pal_flying_men
+    .dw :art_pal_wind_drake
+    .dw :art_pal_azure_drake
+    .dw :art_pal_serra_sphinx
+    .dw :art_pal_sphinx_of_jwar_isle
+    .dw :art_pal_wall_of_frost
+    .dw :art_pal_cancel
+    .dw :art_pal_ponder
+    .dw :art_pal_preordain
+    .dw :art_pal_jaces_ingenuity
+    .dw :art_pal_flight
     .dw :art_pal_typhoid_rats
     .dw :art_pal_black_knight
     .dw :art_pal_hypnotic_specter
@@ -233,6 +440,17 @@ card_art_pal_bank:
     .dw :art_pal_doom_blade
     .dw :art_pal_murder
     .dw :art_pal_sign_in_blood
+    .dw :art_pal_child_of_night
+    .dw :art_pal_vampire_hexmage
+    .dw :art_pal_gifted_aetherborn
+    .dw :art_pal_giant_scorpion
+    .dw :art_pal_abyssal_specter
+    .dw :art_pal_unholy_strength
+    .dw :art_pal_bad_moon
+    .dw :art_pal_terror
+    .dw :art_pal_mind_rot
+    .dw :art_pal_sorins_thirst
+    .dw :art_pal_essence_drain
     .dw :art_pal_raging_goblin
     .dw :art_pal_goblin_piker
     .dw :art_pal_shivan_dragon
@@ -243,6 +461,17 @@ card_art_pal_bank:
     .dw :art_pal_lava_axe
     .dw :art_pal_pyroclasm
     .dw :art_pal_shatter
+    .dw :art_pal_goblin_chariot
+    .dw :art_pal_hill_giant
+    .dw :art_pal_lightning_elemental
+    .dw :art_pal_furnace_whelp
+    .dw :art_pal_fire_elemental
+    .dw :art_pal_dragon_fodder
+    .dw :art_pal_searing_spear
+    .dw :art_pal_volcanic_hammer
+    .dw :art_pal_flame_slash
+    .dw :art_pal_blaze
+    .dw :art_pal_giant_strength
     .dw :art_pal_llanowar_elves
     .dw :art_pal_elvish_mystic
     .dw :art_pal_grizzly_bears
@@ -253,6 +482,17 @@ card_art_pal_bank:
     .dw :art_pal_rampant_growth
     .dw :art_pal_naturalize
     .dw :art_pal_overrun
+    .dw :art_pal_fyndhorn_elves
+    .dw :art_pal_elvish_warrior
+    .dw :art_pal_garruks_companion
+    .dw :art_pal_kalonian_tusker
+    .dw :art_pal_centaur_courser
+    .dw :art_pal_craw_wurm
+    .dw :art_pal_plated_slagwurm
+    .dw :art_pal_titanic_growth
+    .dw :art_pal_oakenform
+    .dw :art_pal_explosive_vegetation
+    .dw :art_pal_gaeas_anthem
 
 .ENDS
 
@@ -297,10 +537,33 @@ art_pic_savannah:
     .incbin "assets/cards/savannah.pic"
 art_pal_savannah:
     .incbin "assets/cards/savannah.pal"
+art_pic_scrubland:
+    .incbin "assets/cards/scrubland.pic"
+art_pal_scrubland:
+    .incbin "assets/cards/scrubland.pal"
+art_pic_volcanic_island:
+    .incbin "assets/cards/volcanic_island.pic"
+art_pal_volcanic_island:
+    .incbin "assets/cards/volcanic_island.pal"
+art_pic_bayou:
+    .incbin "assets/cards/bayou.pic"
+art_pal_bayou:
+    .incbin "assets/cards/bayou.pal"
+art_pic_plateau:
+    .incbin "assets/cards/plateau.pic"
+art_pal_plateau:
+    .incbin "assets/cards/plateau.pal"
+art_pic_tropical_island:
+    .incbin "assets/cards/tropical_island.pic"
+art_pal_tropical_island:
+    .incbin "assets/cards/tropical_island.pal"
 art_pic_savannah_lions:
     .incbin "assets/cards/savannah_lions.pic"
 art_pal_savannah_lions:
     .incbin "assets/cards/savannah_lions.pal"
+.ENDS
+
+.SECTION ".cards_art_data_1" SUPERFREE
 art_pic_white_knight:
     .incbin "assets/cards/white_knight.pic"
 art_pal_white_knight:
@@ -321,9 +584,6 @@ art_pic_healing_salve:
     .incbin "assets/cards/healing_salve.pic"
 art_pal_healing_salve:
     .incbin "assets/cards/healing_salve.pal"
-.ENDS
-
-.SECTION ".cards_art_data_1" SUPERFREE
 art_pic_wrath_of_god:
     .incbin "assets/cards/wrath_of_god.pic"
 art_pal_wrath_of_god:
@@ -340,6 +600,53 @@ art_pic_crusade:
     .incbin "assets/cards/crusade.pic"
 art_pal_crusade:
     .incbin "assets/cards/crusade.pal"
+art_pic_suntail_hawk:
+    .incbin "assets/cards/suntail_hawk.pic"
+art_pal_suntail_hawk:
+    .incbin "assets/cards/suntail_hawk.pal"
+art_pic_elite_vanguard:
+    .incbin "assets/cards/elite_vanguard.pic"
+art_pal_elite_vanguard:
+    .incbin "assets/cards/elite_vanguard.pal"
+art_pic_youthful_knight:
+    .incbin "assets/cards/youthful_knight.pic"
+art_pal_youthful_knight:
+    .incbin "assets/cards/youthful_knight.pal"
+art_pic_silver_knight:
+    .incbin "assets/cards/silver_knight.pic"
+art_pal_silver_knight:
+    .incbin "assets/cards/silver_knight.pal"
+art_pic_mesa_pegasus:
+    .incbin "assets/cards/mesa_pegasus.pic"
+art_pal_mesa_pegasus:
+    .incbin "assets/cards/mesa_pegasus.pal"
+art_pic_fencing_ace:
+    .incbin "assets/cards/fencing_ace.pic"
+art_pal_fencing_ace:
+    .incbin "assets/cards/fencing_ace.pal"
+art_pic_baneslayer_angel:
+    .incbin "assets/cards/baneslayer_angel.pic"
+art_pal_baneslayer_angel:
+    .incbin "assets/cards/baneslayer_angel.pal"
+.ENDS
+
+.SECTION ".cards_art_data_2" SUPERFREE
+art_pic_holy_strength:
+    .incbin "assets/cards/holy_strength.pic"
+art_pal_holy_strength:
+    .incbin "assets/cards/holy_strength.pal"
+art_pic_angelic_blessing:
+    .incbin "assets/cards/angelic_blessing.pic"
+art_pal_angelic_blessing:
+    .incbin "assets/cards/angelic_blessing.pal"
+art_pic_day_of_judgment:
+    .incbin "assets/cards/day_of_judgment.pic"
+art_pal_day_of_judgment:
+    .incbin "assets/cards/day_of_judgment.pal"
+art_pic_honor_of_the_pure:
+    .incbin "assets/cards/honor_of_the_pure.pic"
+art_pal_honor_of_the_pure:
+    .incbin "assets/cards/honor_of_the_pure.pal"
 art_pic_phantom_monster:
     .incbin "assets/cards/phantom_monster.pic"
 art_pal_phantom_monster:
@@ -380,6 +687,53 @@ art_pic_control_magic:
     .incbin "assets/cards/control_magic.pic"
 art_pal_control_magic:
     .incbin "assets/cards/control_magic.pal"
+art_pic_flying_men:
+    .incbin "assets/cards/flying_men.pic"
+art_pal_flying_men:
+    .incbin "assets/cards/flying_men.pal"
+art_pic_wind_drake:
+    .incbin "assets/cards/wind_drake.pic"
+art_pal_wind_drake:
+    .incbin "assets/cards/wind_drake.pal"
+.ENDS
+
+.SECTION ".cards_art_data_3" SUPERFREE
+art_pic_azure_drake:
+    .incbin "assets/cards/azure_drake.pic"
+art_pal_azure_drake:
+    .incbin "assets/cards/azure_drake.pal"
+art_pic_serra_sphinx:
+    .incbin "assets/cards/serra_sphinx.pic"
+art_pal_serra_sphinx:
+    .incbin "assets/cards/serra_sphinx.pal"
+art_pic_sphinx_of_jwar_isle:
+    .incbin "assets/cards/sphinx_of_jwar_isle.pic"
+art_pal_sphinx_of_jwar_isle:
+    .incbin "assets/cards/sphinx_of_jwar_isle.pal"
+art_pic_wall_of_frost:
+    .incbin "assets/cards/wall_of_frost.pic"
+art_pal_wall_of_frost:
+    .incbin "assets/cards/wall_of_frost.pal"
+art_pic_cancel:
+    .incbin "assets/cards/cancel.pic"
+art_pal_cancel:
+    .incbin "assets/cards/cancel.pal"
+art_pic_ponder:
+    .incbin "assets/cards/ponder.pic"
+art_pal_ponder:
+    .incbin "assets/cards/ponder.pal"
+art_pic_preordain:
+    .incbin "assets/cards/preordain.pic"
+art_pal_preordain:
+    .incbin "assets/cards/preordain.pal"
+art_pic_jaces_ingenuity:
+    .incbin "assets/cards/jaces_ingenuity.pic"
+art_pal_jaces_ingenuity:
+    .incbin "assets/cards/jaces_ingenuity.pal"
+art_pic_flight:
+    .incbin "assets/cards/flight.pic"
+art_pal_flight:
+    .incbin "assets/cards/flight.pal"
 art_pic_typhoid_rats:
     .incbin "assets/cards/typhoid_rats.pic"
 art_pal_typhoid_rats:
@@ -388,9 +742,6 @@ art_pic_black_knight:
     .incbin "assets/cards/black_knight.pic"
 art_pal_black_knight:
     .incbin "assets/cards/black_knight.pal"
-.ENDS
-
-.SECTION ".cards_art_data_2" SUPERFREE
 art_pic_hypnotic_specter:
     .incbin "assets/cards/hypnotic_specter.pic"
 art_pal_hypnotic_specter:
@@ -411,6 +762,9 @@ art_pic_duress:
     .incbin "assets/cards/duress.pic"
 art_pal_duress:
     .incbin "assets/cards/duress.pal"
+.ENDS
+
+.SECTION ".cards_art_data_4" SUPERFREE
 art_pic_doom_blade:
     .incbin "assets/cards/doom_blade.pic"
 art_pal_doom_blade:
@@ -423,6 +777,50 @@ art_pic_sign_in_blood:
     .incbin "assets/cards/sign_in_blood.pic"
 art_pal_sign_in_blood:
     .incbin "assets/cards/sign_in_blood.pal"
+art_pic_child_of_night:
+    .incbin "assets/cards/child_of_night.pic"
+art_pal_child_of_night:
+    .incbin "assets/cards/child_of_night.pal"
+art_pic_vampire_hexmage:
+    .incbin "assets/cards/vampire_hexmage.pic"
+art_pal_vampire_hexmage:
+    .incbin "assets/cards/vampire_hexmage.pal"
+art_pic_gifted_aetherborn:
+    .incbin "assets/cards/gifted_aetherborn.pic"
+art_pal_gifted_aetherborn:
+    .incbin "assets/cards/gifted_aetherborn.pal"
+art_pic_giant_scorpion:
+    .incbin "assets/cards/giant_scorpion.pic"
+art_pal_giant_scorpion:
+    .incbin "assets/cards/giant_scorpion.pal"
+art_pic_abyssal_specter:
+    .incbin "assets/cards/abyssal_specter.pic"
+art_pal_abyssal_specter:
+    .incbin "assets/cards/abyssal_specter.pal"
+art_pic_unholy_strength:
+    .incbin "assets/cards/unholy_strength.pic"
+art_pal_unholy_strength:
+    .incbin "assets/cards/unholy_strength.pal"
+art_pic_bad_moon:
+    .incbin "assets/cards/bad_moon.pic"
+art_pal_bad_moon:
+    .incbin "assets/cards/bad_moon.pal"
+art_pic_terror:
+    .incbin "assets/cards/terror.pic"
+art_pal_terror:
+    .incbin "assets/cards/terror.pal"
+art_pic_mind_rot:
+    .incbin "assets/cards/mind_rot.pic"
+art_pal_mind_rot:
+    .incbin "assets/cards/mind_rot.pal"
+art_pic_sorins_thirst:
+    .incbin "assets/cards/sorins_thirst.pic"
+art_pal_sorins_thirst:
+    .incbin "assets/cards/sorins_thirst.pal"
+art_pic_essence_drain:
+    .incbin "assets/cards/essence_drain.pic"
+art_pal_essence_drain:
+    .incbin "assets/cards/essence_drain.pal"
 art_pic_raging_goblin:
     .incbin "assets/cards/raging_goblin.pic"
 art_pal_raging_goblin:
@@ -431,6 +829,9 @@ art_pic_goblin_piker:
     .incbin "assets/cards/goblin_piker.pic"
 art_pal_goblin_piker:
     .incbin "assets/cards/goblin_piker.pal"
+.ENDS
+
+.SECTION ".cards_art_data_5" SUPERFREE
 art_pic_shivan_dragon:
     .incbin "assets/cards/shivan_dragon.pic"
 art_pal_shivan_dragon:
@@ -455,9 +856,6 @@ art_pic_lava_axe:
     .incbin "assets/cards/lava_axe.pic"
 art_pal_lava_axe:
     .incbin "assets/cards/lava_axe.pal"
-.ENDS
-
-.SECTION ".cards_art_data_3" SUPERFREE
 art_pic_pyroclasm:
     .incbin "assets/cards/pyroclasm.pic"
 art_pal_pyroclasm:
@@ -466,6 +864,53 @@ art_pic_shatter:
     .incbin "assets/cards/shatter.pic"
 art_pal_shatter:
     .incbin "assets/cards/shatter.pal"
+art_pic_goblin_chariot:
+    .incbin "assets/cards/goblin_chariot.pic"
+art_pal_goblin_chariot:
+    .incbin "assets/cards/goblin_chariot.pal"
+art_pic_hill_giant:
+    .incbin "assets/cards/hill_giant.pic"
+art_pal_hill_giant:
+    .incbin "assets/cards/hill_giant.pal"
+art_pic_lightning_elemental:
+    .incbin "assets/cards/lightning_elemental.pic"
+art_pal_lightning_elemental:
+    .incbin "assets/cards/lightning_elemental.pal"
+art_pic_furnace_whelp:
+    .incbin "assets/cards/furnace_whelp.pic"
+art_pal_furnace_whelp:
+    .incbin "assets/cards/furnace_whelp.pal"
+art_pic_fire_elemental:
+    .incbin "assets/cards/fire_elemental.pic"
+art_pal_fire_elemental:
+    .incbin "assets/cards/fire_elemental.pal"
+art_pic_dragon_fodder:
+    .incbin "assets/cards/dragon_fodder.pic"
+art_pal_dragon_fodder:
+    .incbin "assets/cards/dragon_fodder.pal"
+art_pic_searing_spear:
+    .incbin "assets/cards/searing_spear.pic"
+art_pal_searing_spear:
+    .incbin "assets/cards/searing_spear.pal"
+art_pic_volcanic_hammer:
+    .incbin "assets/cards/volcanic_hammer.pic"
+art_pal_volcanic_hammer:
+    .incbin "assets/cards/volcanic_hammer.pal"
+.ENDS
+
+.SECTION ".cards_art_data_6" SUPERFREE
+art_pic_flame_slash:
+    .incbin "assets/cards/flame_slash.pic"
+art_pal_flame_slash:
+    .incbin "assets/cards/flame_slash.pal"
+art_pic_blaze:
+    .incbin "assets/cards/blaze.pic"
+art_pal_blaze:
+    .incbin "assets/cards/blaze.pal"
+art_pic_giant_strength:
+    .incbin "assets/cards/giant_strength.pic"
+art_pal_giant_strength:
+    .incbin "assets/cards/giant_strength.pal"
 art_pic_llanowar_elves:
     .incbin "assets/cards/llanowar_elves.pic"
 art_pal_llanowar_elves:
@@ -506,6 +951,53 @@ art_pic_overrun:
     .incbin "assets/cards/overrun.pic"
 art_pal_overrun:
     .incbin "assets/cards/overrun.pal"
+art_pic_fyndhorn_elves:
+    .incbin "assets/cards/fyndhorn_elves.pic"
+art_pal_fyndhorn_elves:
+    .incbin "assets/cards/fyndhorn_elves.pal"
+art_pic_elvish_warrior:
+    .incbin "assets/cards/elvish_warrior.pic"
+art_pal_elvish_warrior:
+    .incbin "assets/cards/elvish_warrior.pal"
+art_pic_garruks_companion:
+    .incbin "assets/cards/garruks_companion.pic"
+art_pal_garruks_companion:
+    .incbin "assets/cards/garruks_companion.pal"
+.ENDS
+
+.SECTION ".cards_art_data_7" SUPERFREE
+art_pic_kalonian_tusker:
+    .incbin "assets/cards/kalonian_tusker.pic"
+art_pal_kalonian_tusker:
+    .incbin "assets/cards/kalonian_tusker.pal"
+art_pic_centaur_courser:
+    .incbin "assets/cards/centaur_courser.pic"
+art_pal_centaur_courser:
+    .incbin "assets/cards/centaur_courser.pal"
+art_pic_craw_wurm:
+    .incbin "assets/cards/craw_wurm.pic"
+art_pal_craw_wurm:
+    .incbin "assets/cards/craw_wurm.pal"
+art_pic_plated_slagwurm:
+    .incbin "assets/cards/plated_slagwurm.pic"
+art_pal_plated_slagwurm:
+    .incbin "assets/cards/plated_slagwurm.pal"
+art_pic_titanic_growth:
+    .incbin "assets/cards/titanic_growth.pic"
+art_pal_titanic_growth:
+    .incbin "assets/cards/titanic_growth.pal"
+art_pic_oakenform:
+    .incbin "assets/cards/oakenform.pic"
+art_pal_oakenform:
+    .incbin "assets/cards/oakenform.pal"
+art_pic_explosive_vegetation:
+    .incbin "assets/cards/explosive_vegetation.pic"
+art_pal_explosive_vegetation:
+    .incbin "assets/cards/explosive_vegetation.pal"
+art_pic_gaeas_anthem:
+    .incbin "assets/cards/gaeas_anthem.pic"
+art_pal_gaeas_anthem:
+    .incbin "assets/cards/gaeas_anthem.pal"
 .ENDS
 
 .accu 16

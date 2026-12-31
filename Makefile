@@ -29,10 +29,10 @@ fetch:
 
 cards: src/engine/cards_db.c src/snes/cards_art.asm
 
-src/engine/cards_db.c src/engine/cards_db.h: data/sets/core_60.json tools/card_compiler.py
+src/engine/cards_db.c src/engine/cards_db.h: data/sets/core_120.json tools/card_compiler.py
 	python tools/card_compiler.py
 
-src/snes/cards_art.asm: data/sets/core_60.json tools/art_to_snes.py
+src/snes/cards_art.asm: data/sets/core_120.json tools/art_to_snes.py
 	python tools/art_to_snes.py
 
 ui: assets/ui/board_ui.pic assets/ui/font_2bpp.pic assets/ui/pal_all.pal

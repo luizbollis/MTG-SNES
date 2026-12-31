@@ -30,6 +30,7 @@ static u8 getSpellTargetFilter(const CardDef *def)
     switch (op)
     {
         case OP_DEAL_DAMAGE:
+        case OP_DRAIN:
         case OP_DESTROY:
         case OP_EXILE:
         case OP_PUMP:
@@ -495,19 +496,26 @@ static void executeBytecode(GameState *g, const StackItem *item, const CardDef *
                 ZoneList *hand = &g->players[tgt_p].zones[ZONE_HAND];
                 u8 d;
                 (void)flt;
-                /* Duress: descarta carta nao-criatura e nao-terreno */
-                for (d = 0; d < num; d++)
+                /* num == 1 (Duress): descarta nao-criatura/nao-terreno; num >= 2 (Mind Rot): descarta qualquer carta */
+                for (d = 0; d < num && hand->count > 0; d++)
                 {
                     u8 found = CARD_NONE;
-                    for (i = 0; i < hand->count; i++)
+                    if (num == 1)
                     {
-                        u8 hidx = hand->cards[i];
-                        u8 tm = g->cards[hidx].eff_type_mask;
-                        if (!(tm & (TYPE_CREATURE | TYPE_LAND)))
+                        for (i = 0; i < hand->count; i++)
                         {
-                            found = hidx;
-                            break;
+                            u8 hidx = hand->cards[i];
+                            u8 tm = g->cards[hidx].eff_type_mask;
+                            if (!(tm & (TYPE_CREATURE | TYPE_LAND)))
+                            {
+                                found = hidx;
+                                break;
+                            }
                         }
+                    }
+                    else
+                    {
+                        found = hand->cards[hand->count - 1];
                     }
                     if (found != CARD_NONE)
                         mtgDiscardCard(g, tgt_p, found);
@@ -519,8 +527,29 @@ static void executeBytecode(GameState *g, const StackItem *item, const CardDef *
                 u8 cnt = card_bytecode[pc++];
                 u8 pwr = card_bytecode[pc++];
                 u8 tgh = card_bytecode[pc++];
+                u8 tok_col = src_col ? src_col : COL_W;
                 for (i = 0; i < cnt; i++)
-                    mtgCreateToken(g, item->controller, COL_W, pwr, tgh);
+                    mtgCreateToken(g, item->controller, tok_col, pwr, tgh);
+                break;
+            }
+            case OP_DRAIN:
+            {
+                u8 flt  = card_bytecode[pc++];
+                u8 dmg  = card_bytecode[pc++];
+                u8 gain = card_bytecode[pc++];
+                (void)flt;
+                if (item->tgt_kind == TGT_KIND_PLAYER && item->tgt_id < MAX_PLAYERS)
+                {
+                    mtgDealDamageToPlayer(g, item->card_idx, item->controller, 0,
+                                          (u8)item->tgt_id, dmg, 0);
+                }
+                else if (item->tgt_kind == TGT_KIND_CARD && item->tgt_id < g->card_count)
+                {
+                    mtgDealDamageToCard(g, item->card_idx, src_col, item->controller, 0,
+                                        (u8)item->tgt_id, dmg);
+                }
+                g->players[item->controller].life = (s16)(g->players[item->controller].life + gain);
+                mtgLogEvent(g, EV_LIFE_CHANGE, item->controller, gain, 1);
                 break;
             }
             case OP_RAMP_LAND:

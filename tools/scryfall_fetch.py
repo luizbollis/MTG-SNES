@@ -15,7 +15,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SET_FILE = ROOT / "data" / "sets" / "core_60.json"
+SET_FILE = ROOT / "data" / "sets" / "core_120.json"
 CACHE_JSON = ROOT / "data" / "cache" / "json"
 CACHE_ART = ROOT / "data" / "cache" / "art"
 

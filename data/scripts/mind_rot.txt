@@ -1,0 +1,5 @@
+Name:Mind Rot
+ManaCost:2 B
+Types:Sorcery
+A:SP$ Discard | Cost$ 2 B | ValidTgts$ Opponent | NumCards$ 2
+Oracle:Target player discards two cards.

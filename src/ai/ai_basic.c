@@ -113,10 +113,13 @@ static u8 tryCastCardFromHand(GameState *g, u8 ai_player, u8 cidx, char *msg, u8
     if (!def)
         return 0;
 
-    /* Auras: Pacifism ou Control Magic -> melhor criatura inimiga */
+    /* Auras: OP_AURA_PUMP em criatura propria; Pacifism/Control Magic em criatura inimiga */
     if (def->type_mask & TYPE_AURA)
     {
-        u8 t = findBestOppCreature(g, ai_player, def->color_mask, TGT_CREATURE);
+        u8 aura_op = card_bytecode[def->bc_offset];
+        u8 t = (aura_op == OP_AURA_PUMP)
+               ? findBestOwnCreature(g, ai_player, def->color_mask)
+               : findBestOppCreature(g, ai_player, def->color_mask, TGT_CREATURE);
         if (t == CARD_NONE)
             return 0;
         tgt_kind = TGT_KIND_CARD;
@@ -196,6 +199,55 @@ static u8 tryCastCardFromHand(GameState *g, u8 ai_player, u8 cidx, char *msg, u8
                         {
                             return 0;
                         }
+                    }
+                }
+                break;
+            }
+            case OP_DRAIN:
+            {
+                u8 flt = card_bytecode[def->bc_offset + 1];
+                u8 dmg = card_bytecode[def->bc_offset + 2];
+                if (flt == TGT_CREATURE)
+                {
+                    u8 t = findBestOppCreature(g, ai_player, def->color_mask, TGT_CREATURE);
+                    if (t == CARD_NONE)
+                        return 0;
+                    tgt_kind = TGT_KIND_CARD;
+                    tgt_id   = t;
+                }
+                else
+                {
+                    const ZoneList *obf = &g->players[opp].zones[ZONE_BATTLEFIELD];
+                    u8 i, kill_t = CARD_NONE;
+                    s8 best_p = -1;
+                    if ((s16)dmg >= g->players[opp].life)
+                    {
+                        tgt_kind = TGT_KIND_PLAYER;
+                        tgt_id   = opp;
+                        break;
+                    }
+                    for (i = 0; i < obf->count; i++)
+                    {
+                        u8 oc = obf->cards[i];
+                        const CardInst *oci = &g->cards[oc];
+                        if (!mtgIsValidTarget(g, ai_player, def->color_mask, TGT_ANY, TGT_KIND_CARD, oc))
+                            continue;
+                        if ((s16)(oci->damage_marked + dmg) >= (s16)oci->eff_toughness &&
+                            oci->eff_power > best_p)
+                        {
+                            best_p = oci->eff_power;
+                            kill_t = oc;
+                        }
+                    }
+                    if (kill_t != CARD_NONE)
+                    {
+                        tgt_kind = TGT_KIND_CARD;
+                        tgt_id   = kill_t;
+                    }
+                    else
+                    {
+                        tgt_kind = TGT_KIND_PLAYER;
+                        tgt_id   = opp;
                     }
                 }
                 break;

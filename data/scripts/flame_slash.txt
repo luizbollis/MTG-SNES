@@ -1,0 +1,5 @@
+Name:Flame Slash
+ManaCost:R
+Types:Sorcery
+A:SP$ DealDamage | Cost$ R | ValidTgts$ Creature | NumDmg$ 4
+Oracle:Flame Slash deals 4 damage to target creature.

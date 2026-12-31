@@ -1,0 +1,7 @@
+Name:Abyssal Specter
+ManaCost:2 B B
+Types:Creature Specter
+PT:2/3
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | Execute$ DiscardRandom
+Oracle:Flying Whenever this creature deals damage to a player, that player discards a card.

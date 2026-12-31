@@ -96,16 +96,24 @@ void mtgRecalcLayers(GameState *g)
         ci->eff_keywords = (u16)(ci->eff_keywords | ci->granted_keywords);
 
         def = mtgGetCardDef(ci);
-        if (def && card_bytecode[def->bc_offset] == OP_AURA_PACIFY &&
-            ci->attached_to < g->card_count)
+        if (def && ci->attached_to < g->card_count)
         {
+            u8 op = card_bytecode[def->bc_offset];
             CardInst *tgt = &g->cards[ci->attached_to];
             if (tgt->zone == ZONE_BATTLEFIELD)
-                tgt->cant_attack_block = 1;
+            {
+                if (op == OP_AURA_PACIFY)
+                    tgt->cant_attack_block = 1;
+                else if (op == OP_AURA_PUMP)
+                {
+                    u8 kw_lo = card_bytecode[def->bc_offset + 3];
+                    tgt->eff_keywords = (u16)(tgt->eff_keywords | (u16)kw_lo);
+                }
+            }
         }
     }
 
-    /* Layer 7c/7d: Contadores +1/+1, Modificadores Temporarios e Efeitos Estaticos */
+    /* Layer 7c/7d: Contadores +1/+1, Modificadores Temporarios, Auras de Buff e Anthems */
     for (i = 0; i < g->card_count; i++)
     {
         CardInst *ci = &g->cards[i];
@@ -116,31 +124,57 @@ void mtgRecalcLayers(GameState *g)
         ci->eff_toughness = (s8)(ci->eff_toughness + (s8)ci->counters_p1p1 + ci->temp_tgh_mod);
     }
 
-    /* Efeitos estaticos globais (ex.: Crusade -> OP_STATIC_PUMP_W) */
+    /* Auras de buff (Holy Strength, Unholy Strength, Giant Strength, Oakenform, Flight) */
+    for (i = 0; i < g->card_count; i++)
+    {
+        CardInst *aura = &g->cards[i];
+        const CardDef *def;
+        if (aura->zone != ZONE_BATTLEFIELD || aura->attached_to >= g->card_count)
+            continue;
+        def = mtgGetCardDef(aura);
+        if (!def || card_bytecode[def->bc_offset] != OP_AURA_PUMP)
+            continue;
+        {
+            CardInst *tgt = &g->cards[aura->attached_to];
+            if (tgt->zone == ZONE_BATTLEFIELD && (tgt->eff_type_mask & TYPE_CREATURE))
+            {
+                s8 add_p = (s8)card_bytecode[def->bc_offset + 1];
+                s8 add_t = (s8)card_bytecode[def->bc_offset + 2];
+                tgt->eff_power     = (s8)(tgt->eff_power + add_p);
+                tgt->eff_toughness = (s8)(tgt->eff_toughness + add_t);
+            }
+        }
+    }
+
+    /* Efeitos estaticos globais (Crusade, Honor of the Pure, Bad Moon, Gaea's Anthem) */
     for (i = 0; i < g->card_count; i++)
     {
         CardInst *src = &g->cards[i];
         const CardDef *def;
+        u8 col_mask, only_you;
         s8 add_p, add_t;
         if (src->zone != ZONE_BATTLEFIELD)
             continue;
         def = mtgGetCardDef(src);
-        if (!def || card_bytecode[def->bc_offset] != OP_STATIC_PUMP_W)
+        if (!def || card_bytecode[def->bc_offset] != OP_STATIC_PUMP)
             continue;
 
-        add_p = (s8)card_bytecode[def->bc_offset + 1];
-        add_t = (s8)card_bytecode[def->bc_offset + 2];
+        col_mask = card_bytecode[def->bc_offset + 1];
+        only_you = card_bytecode[def->bc_offset + 2];
+        add_p    = (s8)card_bytecode[def->bc_offset + 3];
+        add_t    = (s8)card_bytecode[def->bc_offset + 4];
 
         for (j = 0; j < g->card_count; j++)
         {
             CardInst *cre = &g->cards[j];
-            if (cre->zone == ZONE_BATTLEFIELD &&
-                (cre->eff_type_mask & TYPE_CREATURE) &&
-                (cre->eff_color_mask & COL_W))
-            {
-                cre->eff_power     = (s8)(cre->eff_power + add_p);
-                cre->eff_toughness = (s8)(cre->eff_toughness + add_t);
-            }
+            if (cre->zone != ZONE_BATTLEFIELD || !(cre->eff_type_mask & TYPE_CREATURE))
+                continue;
+            if (only_you && cre->controller != src->controller)
+                continue;
+            if (col_mask != 0x1F && !(cre->eff_color_mask & col_mask))
+                continue;
+            cre->eff_power     = (s8)(cre->eff_power + add_p);
+            cre->eff_toughness = (s8)(cre->eff_toughness + add_t);
         }
     }
 }

@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "game_state.h"
+#include "decks.h"
 
 static int total_checks = 0;
 static int total_fails  = 0;
@@ -790,6 +791,84 @@ static void test_snes_wram_budget(void)
     CHECK(sz < 16384, "GameState deve caber folgado em < 16 KiB de WRAM do SNES");
 }
 
+/* 25. Validacao Oficial Constructed: Decks de 60 cartas + limite de 4 copias nao-basicas */
+static void test_official_60_card_decks(void)
+{
+    u8 d, e;
+    CHECK(DECK_SIZE == 60, "DECK_SIZE oficial deve ser 60 cartas");
+    for (d = 0; d < DECK_PRESET_COUNT; d++)
+    {
+        const DeckPreset *dp = &deck_presets[d];
+        u16 total = 0;
+        u8  lands = 0;
+        CHECK(dp->entry_count <= DECK_MAX_ENTRIES, "entry_count dentro do limite");
+        for (e = 0; e < dp->entry_count; e++)
+        {
+            u16 cid = dp->entries[e].card_id;
+            u8  cnt = dp->entries[e].count;
+            const CardDef *c = &card_defs[cid];
+            CHECK(cid < CARD_COUNT, "card_id valido no deck");
+            CHECK(cnt >= 1, "quantidade >= 1");
+            if (!(c->type_mask & TYPE_BASIC))
+                CHECK(cnt <= 4, "Regra oficial MTG: max 4 copias por carta nao-basica");
+            if (c->type_mask & TYPE_LAND)
+                lands = (u8)(lands + cnt);
+            total = (u16)(total + cnt);
+        }
+        CHECK(total == 60, "Cada deck pre-construido deve ter exatamente 60 cartas");
+        CHECK(lands >= 20 && lands <= 26, "Base de mana saudavel (20..26 terrenos)");
+    }
+
+    /* Carrega 2 decks de 60 cartas simultaneamente (120 cartas no GameState!) */
+    mtgInitGame(&gs, 909);
+    mtgLoadDeckPreset(&gs, 0, 0);
+    mtgLoadDeckPreset(&gs, 1, 3);
+    CHECK(gs.card_count == 120, "Dois decks oficiais = 120 cartas em jogo");
+    CHECK(gs.players[0].zones[ZONE_LIBRARY].count == 60, "Grimorio P0 = 60");
+    CHECK(gs.players[1].zones[ZONE_LIBRARY].count == 60, "Grimorio P1 = 60");
+    mtgStartMatch(&gs, 0);
+    CHECK(gs.players[0].zones[ZONE_HAND].count == 7 && gs.players[0].zones[ZONE_LIBRARY].count == 53,
+          "Inicio de partida: 7 na mao, 53 no grimorio");
+}
+
+/* 26. Novos opcodes Core 120: OP_AURA_PUMP (Holy Strength/Flight), OP_DRAIN, OP_STATIC_PUMP (Bad Moon/Gaea's Anthem) */
+static void test_new_opcodes_aura_pump_drain_anthems(void)
+{
+    u8 bears, holy, flight, drain, moon, rats;
+    setupSimpleMain1(222);
+
+    mtgManaAdd(&gs, 0, MANA_W, 4);
+    mtgManaAdd(&gs, 0, MANA_U, 4);
+    mtgManaAdd(&gs, 0, MANA_B, 8);
+
+    bears  = mtgAddCardToZone(&gs, CARD_GRIZZLY_BEARS, 0, ZONE_BATTLEFIELD);
+    rats   = mtgAddCardToZone(&gs, CARD_TYPHOID_RATS, 0, ZONE_BATTLEFIELD);
+    holy   = mtgAddCardToZone(&gs, CARD_HOLY_STRENGTH, 0, ZONE_HAND);
+    flight = mtgAddCardToZone(&gs, CARD_FLIGHT, 0, ZONE_HAND);
+    drain  = mtgAddCardToZone(&gs, CARD_ESSENCE_DRAIN, 0, ZONE_HAND);
+    moon   = mtgAddCardToZone(&gs, CARD_BAD_MOON, 0, ZONE_HAND);
+
+    /* Holy Strength (+1/+2) + Flight (Flying) no Grizzly Bears (2/2 -> 3/4 Flying) */
+    CHECK(mtgCastSpell(&gs, 0, holy, TGT_KIND_CARD, bears, 0) == ACT_OK, "Conjura Holy Strength");
+    mtgResolveAllStack(&gs);
+    CHECK(gs.cards[bears].eff_power == 3 && gs.cards[bears].eff_toughness == 4, "Holy Strength deu +1/+2");
+
+    CHECK(mtgCastSpell(&gs, 0, flight, TGT_KIND_CARD, bears, 0) == ACT_OK, "Conjura Flight");
+    mtgResolveAllStack(&gs);
+    CHECK((gs.cards[bears].eff_keywords & KW_FLYING) != 0, "Flight concedeu Flying");
+
+    /* Essence Drain (3 dano em P1 + ganha 3 de vida) */
+    CHECK(mtgCastSpell(&gs, 0, drain, TGT_KIND_PLAYER, 1, 0) == ACT_OK, "Conjura Essence Drain");
+    mtgResolveAllStack(&gs);
+    CHECK(gs.players[1].life == 17 && gs.players[0].life == 23, "Essence Drain drenou 3 de vida");
+
+    /* Bad Moon (+1/+1 em criaturas pretas -> Typhoid Rats 1/1 vira 2/2, Bears 3/4 nao muda) */
+    CHECK(mtgCastSpell(&gs, 0, moon, TGT_KIND_NONE, 0, 0) == ACT_OK, "Conjura Bad Moon");
+    mtgResolveAllStack(&gs);
+    CHECK(gs.cards[rats].eff_power == 2 && gs.cards[rats].eff_toughness == 2, "Bad Moon bufou Typhoid Rats para 2/2");
+    CHECK(gs.cards[bears].eff_power == 3 && gs.cards[bears].eff_toughness == 4, "Bad Moon nao afetou criatura verde");
+}
+
 int main(void)
 {
     printf("=== MTG_SNES Forge-Lite Rules Engine Unit Tests ===\n");
@@ -818,6 +897,8 @@ int main(void)
     RUN_TEST(test_utility_spells_suite);
     RUN_TEST(test_win_loss_conditions_sba);
     RUN_TEST(test_full_mini_match_simulation);
+    RUN_TEST(test_official_60_card_decks);
+    RUN_TEST(test_new_opcodes_aura_pump_drain_anthems);
 
     printf("---------------------------------------------------\n");
     if (total_fails == 0)

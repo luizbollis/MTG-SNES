@@ -1,0 +1,5 @@
+Name:Bayou
+ManaCost:no cost
+Types:Land Swamp Forest
+A:AB$ Mana | Cost$ T | Produced$ B G
+Oracle:({T}: Add {B} or {G}.)

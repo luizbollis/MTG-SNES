@@ -1,0 +1,7 @@
+Name:Sphinx of Jwar Isle
+ManaCost:4 U U
+Types:Creature Sphinx
+PT:5/5
+K:Flying
+K:Hexproof
+Oracle:Flying Shroud (This creature can't be the target of spells or abilities.) You may look at the top card of your library any time.

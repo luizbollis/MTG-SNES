@@ -1,0 +1,6 @@
+Name:Flight
+ManaCost:U
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 0 | AddToughness$ 0 | KW$ Flying
+Oracle:Enchant creature Enchanted creature has flying.
