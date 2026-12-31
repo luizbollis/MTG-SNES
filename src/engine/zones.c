@@ -277,7 +277,8 @@ void mtgMoveZone(GameState *g, u8 card_idx, u8 dst_zone)
         zoneListAdd(&g->players[ci->owner].zones[dst_zone], card_idx);
     }
 
-    mtgRecalcLayers(g);
+    if (old_zone == ZONE_BATTLEFIELD || dst_zone == ZONE_BATTLEFIELD)
+        mtgRecalcLayers(g);
 }
 
 void mtgMoveToTopOfLibrary(GameState *g, u8 card_idx)
@@ -288,16 +289,19 @@ void mtgMoveToTopOfLibrary(GameState *g, u8 card_idx)
 void mtgMoveToBottomOfLibrary(GameState *g, u8 card_idx)
 {
     CardInst *ci;
+    u8 was_bf;
     if (card_idx >= g->card_count)
         return;
     ci = &g->cards[card_idx];
+    was_bf = (ci->zone == ZONE_BATTLEFIELD) ? 1 : 0;
     removeFromCurrentZone(g, card_idx);
-    if (ci->zone == ZONE_BATTLEFIELD)
+    if (was_bf)
         resetLeavingBattlefield(ci);
     ci->zone = ZONE_LIBRARY;
     ci->controller = ci->owner;
     zoneListAddBottom(&g->players[ci->owner].zones[ZONE_LIBRARY], card_idx);
-    mtgRecalcLayers(g);
+    if (was_bf)
+        mtgRecalcLayers(g);
 }
 
 u8 mtgDrawCard(GameState *g, u8 player)
